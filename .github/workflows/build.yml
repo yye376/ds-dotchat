@@ -31,7 +31,19 @@ jobs:
         run: |
           mkdir -p app/src/main/java/com/ds/dotchat
           mkdir -p app/src/main/assets
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
           cp chat.html app/src/main/assets/chat.html
+
+          ICON_SRC=""
+          for f in icon.png icon.jpg icon.jpeg; do
+            if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
+          done
+
+          if [ -n "$ICON_SRC" ]; then
+            convert "$ICON_SRC" -resize 512x512^ -gravity center -extent 512x512 app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          else
+            convert -size 512x512 xc:"#111114" -fill "#ffffff" -draw "polygon 256,80 296,216 432,256 296,296 256,432 216,296 80,256 216,216" app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          fi
 
           cat << 'EOF' > settings.gradle
           pluginManagement {
@@ -69,8 +81,8 @@ jobs:
                   applicationId "com.ds.dotchat"
                   minSdk 24
                   targetSdk 34
-                  versionCode 1
-                  versionName "1.0"
+                  versionCode 2
+                  versionName "1.1"
               }
               buildTypes {
                   release {
@@ -90,6 +102,8 @@ jobs:
               <uses-permission android:name="android.permission.INTERNET" />
               <application
                   android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher"
                   android:label="DS波点"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar"
                   android:usesCleartextTraffic="true">
