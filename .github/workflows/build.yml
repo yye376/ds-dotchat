@@ -29,6 +29,8 @@ jobs:
 
       - name: Generate Android WebView Project
         run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
           mkdir -p app/src/main/java/com/ds/dotchat
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/mipmap-xxxhdpi
